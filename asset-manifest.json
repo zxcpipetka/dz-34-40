@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/dz-34-40/static/css/main.bf2b39ea.css",
+    "main.js": "/dz-34-40/static/js/main.d03d6278.js",
+    "index.html": "/dz-34-40/index.html",
+    "main.bf2b39ea.css.map": "/dz-34-40/static/css/main.bf2b39ea.css.map",
+    "main.d03d6278.js.map": "/dz-34-40/static/js/main.d03d6278.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bf2b39ea.css",
+    "static/js/main.d03d6278.js"
+  ]
+}
