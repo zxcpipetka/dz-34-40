@@ -1,6 +1,6 @@
 # dz34-40 — Книга контактів
 
-Застосунок створено на основі [шаблону React-проєкту GoIT](https://github.com/goitacademy/react-homework-template). Стан керується Redux Toolkit, а контакти завантажуються та зберігаються через MockAPI.
+Застосунок створено на основі [шаблону React-проєкту GoIT](https://github.com/goitacademy/react-homework-template). Стан керується Redux Toolkit, контакти зберігаються у нормалізованій формі через `createEntityAdapter`, а завантаження та зміни синхронізуються з MockAPI.
 
 ## Налаштування MockAPI
 
