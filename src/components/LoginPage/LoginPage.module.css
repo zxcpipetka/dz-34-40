@@ -1,0 +1,5 @@
+.page {
+  display: grid;
+  min-height: calc(100vh - 172px);
+  align-items: center;
+}

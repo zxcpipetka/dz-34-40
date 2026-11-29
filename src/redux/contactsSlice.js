@@ -3,64 +3,48 @@ import {
   createEntityAdapter,
   createSlice,
 } from '@reduxjs/toolkit';
-
-const contactsUrl = process.env.REACT_APP_CONTACTS_API_URL;
-
-const request = async (url, options) => {
-  if (!contactsUrl) {
-    throw new Error('Вкажіть REACT_APP_CONTACTS_API_URL у файлі .env.local.');
-  }
-
-  const response = await fetch(url, options);
-  if (!response.ok) {
-    const responseText = await response.text();
-    throw new Error(responseText || `HTTP ${response.status}`);
-  }
-
-  if (response.status === 204) {
-    return null;
-  }
-
-  return response.json();
-};
-
-const rejectWithRequestError = (error, rejectWithValue) =>
-  rejectWithValue(error instanceof Error ? error.message : 'Невідома помилка запиту.');
+import { apiRequest, toRequestError } from '../services/api';
+import { login, logout, register } from './authSlice';
 
 export const fetchContacts = createAsyncThunk(
   'contacts/fetchAll',
-  async (_, { rejectWithValue }) => {
+  async (_, { getState, rejectWithValue }) => {
     try {
-      return await request(contactsUrl);
+      return await apiRequest('/contacts', {
+        token: getState().auth.token,
+      });
     } catch (error) {
-      return rejectWithRequestError(error, rejectWithValue);
+      return rejectWithValue(toRequestError(error));
     }
   }
 );
 
 export const addContact = createAsyncThunk(
   'contacts/addContact',
-  async (contact, { rejectWithValue }) => {
+  async (contact, { getState, rejectWithValue }) => {
     try {
-      return await request(contactsUrl, {
+      return await apiRequest('/contacts', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(contact),
+        body: contact,
+        token: getState().auth.token,
       });
     } catch (error) {
-      return rejectWithRequestError(error, rejectWithValue);
+      return rejectWithValue(toRequestError(error));
     }
   }
 );
 
 export const deleteContact = createAsyncThunk(
   'contacts/deleteContact',
-  async (contactId, { rejectWithValue }) => {
+  async (contactId, { getState, rejectWithValue }) => {
     try {
-      await request(`${contactsUrl}/${contactId}`, { method: 'DELETE' });
+      await apiRequest(`/contacts/${contactId}`, {
+        method: 'DELETE',
+        token: getState().auth.token,
+      });
       return contactId;
     } catch (error) {
-      return rejectWithRequestError(error, rejectWithValue);
+      return rejectWithValue(toRequestError(error));
     }
   }
 );
@@ -88,7 +72,7 @@ const contactsSlice = createSlice({
       })
       .addCase(fetchContacts.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload || action.error.message;
+        state.error = action.payload?.message || action.error.message;
       })
       .addCase(addContact.pending, state => {
         state.isLoading = true;
@@ -100,7 +84,7 @@ const contactsSlice = createSlice({
       })
       .addCase(addContact.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload || action.error.message;
+        state.error = action.payload?.message || action.error.message;
       })
       .addCase(deleteContact.pending, state => {
         state.isLoading = true;
@@ -112,7 +96,19 @@ const contactsSlice = createSlice({
       })
       .addCase(deleteContact.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.payload || action.error.message;
+        state.error = action.payload?.message || action.error.message;
+      })
+      .addCase(register.fulfilled, state => {
+        state.ids = [];
+        state.entities = {};
+      })
+      .addCase(login.fulfilled, state => {
+        state.ids = [];
+        state.entities = {};
+      })
+      .addCase(logout.fulfilled, state => {
+        state.ids = [];
+        state.entities = {};
       });
   },
 });

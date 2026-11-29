@@ -1,0 +1,25 @@
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 86% 4%, rgb(216 237 225 / 55%), transparent 32rem),
+    #f5f7f4;
+}
+
+.main {
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+  padding: 48px 0 88px;
+}
+
+.routeLoading {
+  margin: 64px auto;
+  color: #64776d;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .main {
+    width: min(100% - 28px, 520px);
+    padding-top: 32px;
+  }
+}

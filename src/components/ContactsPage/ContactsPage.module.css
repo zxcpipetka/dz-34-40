@@ -1,0 +1,346 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.pageHeader {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #6b837a;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.pageHeader h1 {
+  margin: 0 0 8px;
+  color: #1d3127;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 7vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.subtitle {
+  margin: 0;
+  color: #71817b;
+  font-size: 15px;
+}
+
+.panel {
+  padding: 26px;
+  border: 1px solid #e6ebe7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgb(34 61 48 / 5%);
+}
+
+.panelHeading,
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panelHeading {
+  margin-bottom: 20px;
+}
+
+.panelHeading h2,
+.sectionHeading h2 {
+  margin: 0;
+  color: #22382d;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.headingIcon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f1e9;
+  color: #356c4a;
+  font-size: 23px;
+}
+
+.contactForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+}
+
+.contactForm label {
+  display: grid;
+  gap: 8px;
+  color: #50645c;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.contactForm input,
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e2e8e3;
+  border-radius: 8px;
+  outline: none;
+  background: #fbfcfb;
+  color: #172522;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.contactForm input {
+  height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.contactForm input:focus,
+.searchField input:focus {
+  border-color: #5b8c72;
+  box-shadow: 0 0 0 3px rgb(91 140 114 / 12%);
+}
+
+.contactForm input::placeholder,
+.searchField input::placeholder {
+  color: #a4b0aa;
+}
+
+.primaryButton {
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #246746;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #1c5538;
+}
+
+.primaryButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.contactsSection {
+  margin-top: 44px;
+}
+
+.sectionHeading {
+  margin-bottom: 16px;
+}
+
+.sectionHeading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.sectionHeading h2 {
+  font-size: 29px;
+}
+
+.contactCount {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #e1e9e3;
+  border-radius: 50%;
+  background: #fff;
+  color: #50715e;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.searchField {
+  position: relative;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.searchField input {
+  height: 46px;
+  padding: 0 14px 0 42px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  z-index: 1;
+  color: #83958c;
+  font-size: 24px;
+  line-height: 1;
+  transform: translateY(-56%);
+}
+
+.contactList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactCard {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e7ece8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(34 61 48 / 3%);
+}
+
+.avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f1e9;
+  color: #356c4a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+}
+
+.contactInfo {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 5px;
+}
+
+.contactName {
+  overflow: hidden;
+  color: #22332c;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contactNumber {
+  color: #7a8a82;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.contactNumber:hover {
+  color: #246746;
+}
+
+.deleteButton {
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #88948e;
+  font-size: 12px;
+}
+
+.deleteButton:hover:not(:disabled) {
+  border-color: #f1d8d5;
+  background: #fff8f7;
+  color: #ad5148;
+}
+
+.deleteButton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.emptyState {
+  display: grid;
+  min-height: 190px;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  border: 1px dashed #dce5de;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 55%);
+  text-align: center;
+}
+
+.emptyIcon {
+  margin-bottom: 10px;
+  color: #79a587;
+  font-size: 27px;
+}
+
+.emptyState p {
+  margin: 0 0 5px;
+  color: #354940;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.emptyState span:last-child,
+.status {
+  color: #85938b;
+  font-size: 13px;
+}
+
+.status {
+  padding: 18px 0;
+}
+
+.error {
+  padding: 12px 14px;
+  border: 1px solid #f0d7d4;
+  border-radius: 8px;
+  background: #fff8f7;
+  color: #a54137;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 22px 18px;
+  }
+
+  .contactForm {
+    grid-template-columns: 1fr;
+  }
+
+  .primaryButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .contactCard {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .deleteButton {
+    padding: 7px 5px;
+    font-size: 11px;
+  }
+}
